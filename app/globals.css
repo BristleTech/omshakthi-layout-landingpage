@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #faf7f2;
+  --color-forest: #1f4d3a;
+  --color-pine: #173b2d;
+  --color-ink: #23392d;
+  --color-clay: #c8693b;
+  --color-terracotta: #9c4729;
+  --color-sand: #e8dcc8;
+  --color-line: #e6dfd2;
+  --color-copy: #4e5c51;
+  --color-sage: #e6ebdf;
+  --shadow-card: 0 15px 40px -22px #493b2251;
+  --animate-rise: rise 0.65s ease-out both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Font families come from next/font (see app/layout.tsx). */
+@theme inline {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+  :focus-visible {
+    outline: 3px solid #a64d2f;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #efcbb7;
+    color: var(--color-pine);
+  }
+  dialog::backdrop {
+    background: #14291fba;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
