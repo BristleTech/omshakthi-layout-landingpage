@@ -162,7 +162,7 @@ export default function LandingPage() {
             </button>
           </nav>
           <div className="flex items-center gap-2.5">
-            <button className={`${primary} hidden whitespace-nowrap sm:inline-flex`} onClick={visit}>
+            <button className={`${primary} whitespace-nowrap max-sm:hidden`} onClick={visit}>
               Book a Site Visit <Icon name="diagonal" size={16} />
             </button>
             <button ref={menuButton} className={`${round} min-[1100px]:hidden`} aria-controls="primary-nav" aria-expanded={menu} aria-label={menu ? 'Close navigation' : 'Open navigation'} onClick={() => setMenu(!menu)}>
@@ -297,7 +297,7 @@ export default function LandingPage() {
                   <span className={iconTile}>
                     <Icon name={icon} size={22} />
                   </span>
-                  <h3 className="mt-3 font-display text-xl leading-tight text-forest">{title}</h3>
+                  <h3 className="mt-3 font-display text-lg leading-tight break-words hyphens-auto text-forest min-[360px]:text-xl">{title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-copy">{description}</p>
                 </article>
               ))}
@@ -461,7 +461,7 @@ export default function LandingPage() {
                   <span className={iconTile}>
                     <Icon name={icon} size={21} />
                   </span>
-                  <h3 className="mt-4 font-display text-xl leading-tight text-forest">{label}</h3>
+                  <h3 className="mt-4 font-display text-lg leading-tight break-words hyphens-auto text-forest min-[360px]:text-xl">{label}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-copy">{description}</p>
                 </article>
               ))}
